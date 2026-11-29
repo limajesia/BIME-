@@ -78,7 +78,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offse
 @media(max-width:820px){.mas{width:84px;left:2%;bottom:2%}}
 .sp{position:absolute;color:#fff;font-size:.9rem;animation:tw 3s ease-in-out infinite;animation-delay:var(--d,0s);pointer-events:none;z-index:4}
 @keyframes tw{0%,100%{opacity:.2;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(25deg)}}
-.hr{display:none;position:absolute;bottom:4%;left:var(--x);color:#fff;font-size:var(--s,1.3rem);opacity:0;animation:rise 9s linear infinite;animation-delay:var(--d,0s);pointer-events:none;z-index:1}
+.hr{position:absolute;bottom:4%;left:var(--x);color:#fff;font-size:var(--s,1.3rem);opacity:0;animation:rise 9s linear infinite;animation-delay:var(--d,0s);pointer-events:none;z-index:1}
 @keyframes rise{10%{opacity:.85}100%{opacity:0;transform:translateY(-70vh) translateX(34px) rotate(24deg)}}
 .rib{margin:44px -4vw 0;transform:rotate(-1deg);background:#fff;color:var(--blue);overflow:hidden;white-space:nowrap;padding:12px 0;border-top:1px solid var(--b1);border-bottom:1px solid var(--b1)}
 .rib div{display:inline-block;animation:mq 30s linear infinite;font-weight:700;font-size:.95rem;letter-spacing:.2em;text-transform:uppercase}
@@ -156,9 +156,9 @@ function per(){return parseFloat(getComputedStyle($('track')).getPropertyValue('
 function go(){var m=L.length-Math.floor(per());if(idx>m)idx=0;if(idx<0)idx=m;$('track').style.transform='translateX(-'+(idx*100/per())+'%)'}
 $('nx').onclick=function(){idx++;go();rs()};$('pv').onclick=function(){idx--;go();rs()};
 var tm;function rs(){clearInterval(tm);tm=setInterval(function(){idx++;go()},3200)}
-$('track').onclick=function(e){if(e.target.className==='res'){bag++;var bb=$('bag');bb.textContent='Reservas ('+bag+')';bb.classList.remove('pulse');void bb.offsetWidth;bb.classList.add('pulse')}};
+$('track').onclick=function(e){if(e.target.closest && e.target.closest('.res')){bag++;var bb=$('bag');bb.textContent='Reservas ('+bag+')';bb.classList.remove('pulse');void bb.offsetWidth;bb.classList.add('pulse')}};
 var rt='<span><i class="bun" style="width:24px;vertical-align:-5px"></i> BIME</span><span>✦ moda feminina</span><span>✦ elegância em cada detalhe</span><span>✦ reserve sua peça</span>';$('rib').innerHTML=rt+rt+rt+rt;
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});[].forEach.call(document.querySelectorAll('.intro,.how,.mark,#cats'),function(el){el.classList.add('rv');io.observe(el)});
+var reveal=document.querySelectorAll('.intro,.how,.mark,#cats');[].forEach.call(reveal,function(el){el.classList.add('rv')});if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});[].forEach.call(reveal,function(el){io.observe(el)})}else{[].forEach.call(reveal,function(el){el.classList.add('in')})}
 build();rs();
 var tx=0,cx=0,sy=0,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 addEventListener('mousemove',function(e){tx=e.clientX/innerWidth-.5});
